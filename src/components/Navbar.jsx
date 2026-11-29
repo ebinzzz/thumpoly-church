@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { asset } from '../lib/asset.js';
 import { Link, useLocation } from 'react-router-dom';
 
 const links = [
@@ -24,7 +25,7 @@ export default function Navbar() {
     <header className={`hdr${scrolled ? ' scrolled' : ''}`}>
       <div className="container hdr-in">
         <Link to="/" className="brand" onClick={close}>
-          <img src="/assets/image/SYMBOL.png" alt="" />
+          <img src={asset('/assets/image/SYMBOL.png')} alt="" />
           <span><b>Thumpoly</b><small>St. Thomas Church</small></span>
         </Link>
         <nav className="nav" aria-label="Primary">

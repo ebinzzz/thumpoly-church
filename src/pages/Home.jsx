@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { asset } from '../lib/asset.js';
 import Head from '../components/SectionHeader.jsx';
 import FallbackImage from '../components/FallbackImage.jsx';
 import CountUp from '../components/CountUp.jsx';
@@ -42,7 +43,7 @@ export default function Home() {
             lead="Our parish is blessed with the intercession of the Blessed Virgin Mary and St. Thomas the Apostle, whose faith inspires us daily." />
           <div className="patrons">
             <article className="patron reveal">
-              <div className="patron-img"><FallbackImage src="/assets/image/thumpolyamma.png" alt="Blessed Virgin Mary" glyph="✝" /></div>
+              <div className="patron-img"><FallbackImage src={asset('/assets/image/thumpolyamma.png')} alt="Blessed Virgin Mary" glyph="✝" /></div>
               <div className="patron-body">
                 <small>Blessed Virgin</small>
                 <h3>Our Lady Mary</h3>
@@ -50,7 +51,7 @@ export default function Home() {
               </div>
             </article>
             <article className="patron reveal" style={{ '--i': 1 }}>
-              <div className="patron-img"><FallbackImage src="/assets/image/stthomas.jpg" alt="St Thomas the Apostle" glyph="✝" /></div>
+              <div className="patron-img"><FallbackImage src={asset('/assets/image/stthomas.jpg')} alt="St Thomas the Apostle" glyph="✝" /></div>
               <div className="patron-body">
                 <small>The Apostle</small>
                 <h3>St. Thomas</h3>
@@ -68,7 +69,7 @@ export default function Home() {
       {/* ABOUT */}
       <section className="alt" id="about">
         <div className="container about">
-          <div className="about-art"><div className="wipe"><img src="/assets/image/6c3b.jpg" alt="Thumpoly Church" /></div></div>
+          <div className="about-art"><div className="wipe"><img src={asset('/assets/image/6c3b.jpg')} alt="Thumpoly Church" /></div></div>
           <div className="about-text reveal">
             <div className="tag">About our parish</div>
             <h2 style={{ fontSize: 'clamp(2rem,4.2vw,3.2rem)', marginBottom: 20 }}>A living testament to centuries of faith</h2>
@@ -140,9 +141,9 @@ export default function Home() {
         <div className="container">
           <Head center tag="Parish gallery" title="Moments of grace" />
           <div className="gal reveal">
-            <figure><img src="/assets/image/6c3b.jpg" alt="Church exterior" /><figcaption>Church exterior</figcaption></figure>
-            <figure><img src="/assets/image/thumpolyamma.png" alt="Our Lady" style={{ objectPosition: 'top' }} /><figcaption>Our Lady</figcaption></figure>
-            <figure><img src="/assets/image/stthomas.jpg" alt="St. Thomas" /><figcaption>St. Thomas</figcaption></figure>
+            <figure><img src={asset('/assets/image/6c3b.jpg')} alt="Church exterior" /><figcaption>Church exterior</figcaption></figure>
+            <figure><img src={asset('/assets/image/thumpolyamma.png')} alt="Our Lady" style={{ objectPosition: 'top' }} /><figcaption>Our Lady</figcaption></figure>
+            <figure><img src={asset('/assets/image/stthomas.jpg')} alt="St. Thomas" /><figcaption>St. Thomas</figcaption></figure>
             <figure><div className="soon">More photographs of feast days,<br />processions and the choir are coming soon.</div></figure>
           </div>
         </div>

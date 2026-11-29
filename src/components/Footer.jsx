@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { asset } from '../lib/asset.js';
 
 export default function Footer() {
   return (
@@ -7,7 +8,7 @@ export default function Footer() {
         <div className="ftr-grid">
           <div>
             <Link to="/" className="brand">
-              <img src="/assets/image/SYMBOL.png" alt="" />
+              <img src={asset('/assets/image/SYMBOL.png')} alt="" />
               <span><b>Thumpoly</b><small>St. Thomas Church</small></span>
             </Link>
             <span className="mal">തുമ്പോളി സെന്റ് തോമസ് പള്ളി</span>
