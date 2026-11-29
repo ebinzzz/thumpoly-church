@@ -39,10 +39,15 @@ jobs:
           # e.g. /thumpoly-church/ for a project site, / for a custom domain
           BASE_PATH: ${{ steps.pages.outputs.base_path }}/
 
-      # GitHub Pages has no rewrite rules: serving index.html as 404.html lets
-      # direct visits / refreshes of /history and /liturgy load the React app.
-      - name: SPA fallback
-        run: cp dist/index.html dist/404.html
+      # GitHub Pages has no rewrite rules. Publish a copy of index.html at each
+      # route so direct visits / refreshes return 200, plus 404.html for anything else.
+      - name: SPA routes
+        run: |
+          for route in history liturgy; do
+            mkdir -p "dist/$route"
+            cp dist/index.html "dist/$route/index.html"
+          done
+          cp dist/index.html dist/404.html
 
       - uses: actions/upload-pages-artifact@v3
         with:
