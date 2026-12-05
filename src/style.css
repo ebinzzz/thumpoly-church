@@ -129,7 +129,10 @@ section { padding: clamp(3.5rem, 7vw, 6rem) 0; position: relative; }
 
 /* ---------- hero ---------- */
 .hero { position: relative; display: flex; align-items: center; min-height: 100vh; min-height: 100svh; padding: calc(76px + clamp(2rem, 6vw, 5rem)) 0 clamp(3rem, 7vw, 6rem); background: var(--ink); color: #fff; overflow: hidden; }
-.hero::before { content: ''; position: absolute; inset: 0; background: url('/assets/image/6c3b.jpg') center 12% / cover no-repeat; animation: slowzoom 2.6s cubic-bezier(.2,.7,.2,1) both; }
+.hero-bg { position: absolute; inset: 0; }
+.hero-bg .slide { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; animation: heroFade 16s ease-in-out infinite, slowzoom 2.6s cubic-bezier(.2,.7,.2,1) both; }
+.hero-bg .slide.b { animation-delay: -8s, 0s; }
+@keyframes heroFade { 0%, 40% { opacity: 1; } 50%, 90% { opacity: 0; } 100% { opacity: 1; } }
 .hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(12,28,52,.6) 0, rgba(12,28,52,0) 160px), linear-gradient(90deg, rgba(12,28,52,.88) 0%, rgba(12,28,52,.7) 45%, rgba(12,28,52,.3) 100%); }
 .hero .container { position: relative; z-index: 1; }
 .hero-copy { max-width: 640px; }
@@ -299,6 +302,7 @@ section { padding: clamp(3.5rem, 7vw, 6rem) 0; position: relative; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
   .reveal, .wipe, .draw, .words .w { opacity: 1 !important; transform: none !important; }
+  .hero-bg .slide.b { display: none; }
   .unveil img { transform: none !important; }
   html { scroll-behavior: auto; }
 }

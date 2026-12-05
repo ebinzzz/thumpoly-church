@@ -17,6 +17,10 @@ export default function Home() {
     <>
       {/* HERO */}
       <header className="hero">
+        <div className="hero-bg" aria-hidden="true">
+          <img className="slide" src={asset('/assets/image/6c3b.jpg')} alt="" style={{ objectPosition: 'center 12%' }} />
+          <img className="slide b" src={asset('/assets/image/feast-procession.jpg')} alt="" style={{ objectPosition: 'center 40%' }} />
+        </div>
         <div className="container">
           <div className="hero-copy">
             <p className="eyebrow">{t.hero.eyebrow}</p>
