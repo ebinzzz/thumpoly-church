@@ -1,8 +1,10 @@
-export default function Head({ tag, title, lead, center }) {
+import Words from './Words.jsx';
+
+export default function Head({ tag, title, lead }) {
   return (
-    <div className={`head reveal${center ? ' center' : ''}`}>
+    <div className="head reveal">
       <div className="tag">{tag}</div>
-      <h2>{title}</h2>
+      <Words as="h2" text={title} />
       {lead && <p>{lead}</p>}
     </div>
   );
